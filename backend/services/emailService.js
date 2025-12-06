@@ -5,7 +5,8 @@ const {
     appointmentConfirmationTemplate,
     appointmentRejectionTemplate,
     doctorNotificationTemplate,
-    contactFormTemplate
+    contactFormTemplate,
+    doctorPrescriptionTemplate
 } = require('./emailTemplates');
 
 // Create transporter with configuration
@@ -197,6 +198,23 @@ const sendPrescriptionApprovalEmail = async (patientEmail, patientName, orderId,
     }
 };
 
+// Send doctor prescription email to patient (for online consultations)
+const sendDoctorPrescriptionEmail = async (patientEmail, patientName, doctorName, prescriptionUrl) => {
+    try {
+        const mailOptions = {
+            from: `"MediConnect" <${config.email.user}>`,
+            to: patientEmail,
+            subject: `Your Prescription from Dr. ${doctorName} - MediConnect`,
+            html: doctorPrescriptionTemplate(patientName, doctorName, prescriptionUrl)
+        };
+
+        return await sendEmailWithRetry(mailOptions);
+    } catch (error) {
+        console.error('❌ Error sending doctor prescription email:', error);
+        return { success: false, error: error.message };
+    }
+};
+
 module.exports = {
     sendOTPEmail,
     sendAppointmentConfirmation,
@@ -204,6 +222,7 @@ module.exports = {
     sendDoctorNotificationEmail,
     sendContactFormEmail,
     sendPrescriptionApprovalEmail,
+    sendDoctorPrescriptionEmail,
     createTransporter,
     verifyTransporter
 };

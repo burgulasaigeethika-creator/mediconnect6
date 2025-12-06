@@ -389,11 +389,67 @@ const prescriptionApprovalTemplate = (patientName, orderId, medicines, totalAmou
     return baseTemplate('Prescription Approved', content);
 };
 
+/**
+ * Doctor Prescription Email Template (for online consultations)
+ */
+const doctorPrescriptionTemplate = (patientName, doctorName, prescriptionUrl) => {
+    const content = `
+        <h2>Your Prescription is Ready! 📄</h2>
+        <p>Hello <strong>${patientName}</strong>,</p>
+        <p>Great news! Dr. <strong>${doctorName}</strong> has uploaded your prescription from your recent online consultation.</p>
+        
+        <div class="success-box">
+            <strong>✓ Your prescription is ready for download</strong>
+        </div>
+        
+        <div class="details-box">
+            <h3 style="margin-top: 0;">Prescription Details</h3>
+            <div class="detail-row">
+                <span class="detail-label">Doctor:</span>
+                <span>Dr. ${doctorName}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Issued:</span>
+                <span>${new Date().toLocaleDateString()}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Type:</span>
+                <span style="color: #0066FF; font-weight: bold;">Online Consultation</span>
+            </div>
+        </div>
+        
+        <center>
+            <a href="${prescriptionUrl}" class="button" download>📥 Download Prescription</a>
+        </center>
+        
+        <div class="alert-box">
+            <strong>Next Steps:</strong>
+            <ol style="margin: 10px 0; padding-left: 20px;">
+                <li>Download the prescription file using the button above</li>
+                <li>Review the prescribed medications and instructions</li>
+                <li>Visit the <strong>MediConnect Pharmacy</strong> section to order medicines</li>
+                <li>Upload this prescription when placing your pharmacy order</li>
+            </ol>
+        </div>
+        
+        <p>You can access the pharmacy section by logging into your MediConnect account and navigating to the Pharmacy page.</p>
+        
+        <center>
+            <a href="${config.frontendUrl}/pharmacy" class="button" style="background: #22c55e;">Visit Pharmacy Section</a>
+        </center>
+        
+        <p>If you have any questions about your prescription, please contact your doctor or our support team.</p>
+    `;
+
+    return baseTemplate('Prescription Ready for Download', content);
+};
+
 module.exports = {
     otpTemplate,
     appointmentConfirmationTemplate,
     appointmentRejectionTemplate,
     doctorNotificationTemplate,
     contactFormTemplate,
-    prescriptionApprovalTemplate
+    prescriptionApprovalTemplate,
+    doctorPrescriptionTemplate
 };

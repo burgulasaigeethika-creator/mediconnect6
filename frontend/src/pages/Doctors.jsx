@@ -17,7 +17,8 @@ const Doctors = () => {
     const [bookingData, setBookingData] = useState({
         appointmentDate: '',
         timeSlot: '',
-        reason: ''
+        reason: '',
+        consultationType: 'video'  // Default to video for online consultations
     });
 
     const { isAuthenticated } = useAuth();
@@ -106,7 +107,7 @@ const Doctors = () => {
             });
             alert('Appointment booked successfully!');
             setShowBookingModal(false);
-            setBookingData({ appointmentDate: '', timeSlot: '', reason: '' });
+            setBookingData({ appointmentDate: '', timeSlot: '', reason: '', consultationType: 'video' });
             navigate('/appointments'); // Redirect to My Appointments
         } catch (error) {
             console.error('Error booking appointment:', error);
@@ -313,6 +314,18 @@ const Doctors = () => {
                                         <option value="02:30 PM - 03:00 PM">02:30 PM - 03:00 PM</option>
                                         <option value="04:00 PM - 04:30 PM">04:00 PM - 04:30 PM</option>
                                         <option value="04:30 PM - 05:00 PM">04:30 PM - 05:00 PM</option>
+                                    </select>
+                                </div>
+                                <div className="form-group">
+                                    <label>Consultation Type</label>
+                                    <select
+                                        required
+                                        value={bookingData.consultationType}
+                                        onChange={(e) => setBookingData({ ...bookingData, consultationType: e.target.value })}
+                                    >
+                                        <option value="video">🌐 Video Call (Online)</option>
+                                        <option value="phone">📞 Phone Call</option>
+                                        <option value="in-person">🏥 In-Person Visit</option>
                                     </select>
                                 </div>
                                 <div className="form-group">

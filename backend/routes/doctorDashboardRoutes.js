@@ -105,6 +105,12 @@ router.patch('/patients/:patientId/accept', async (req, res) => {
             return res.status(404).json({ message: 'Patient relationship not found' });
         }
 
+        // Update appointment status from Pending to Booked
+        await Appointment.updateMany(
+            { patientId, doctorId, status: 'Pending' },
+            { status: 'Booked' }
+        );
+
         // Send email confirmation to patient
         const patient = await User.findById(patientId);
         const doctor = await Doctor.findById(doctorId);
@@ -150,6 +156,12 @@ router.patch('/patients/:patientId/reject', async (req, res) => {
         if (!relation) {
             return res.status(404).json({ message: 'Patient relationship not found' });
         }
+
+        // Update appointment status from Pending to Rejected
+        await Appointment.updateMany(
+            { patientId, doctorId, status: 'Pending' },
+            { status: 'Rejected' }
+        );
 
         // Send rejection email to patient
         const patient = await User.findById(patientId);

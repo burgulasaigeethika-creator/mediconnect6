@@ -1,18 +1,21 @@
 const express = require('express');
 const router = express.Router();
 const Appointment = require('../models/Appointment');
-const { authMiddleware } = require('../middleware/auth');
+const { authMiddleware, authorize } = require('../middleware/auth');
+const appointmentController = require('../controllers/appointmentController');
+const { doctorPrescriptionUploader } = require('../utils/fileUpload');
 
 // POST /api/appointments - Book new appointment
 router.post('/', authMiddleware, async (req, res) => {
     try {
-        const { doctorId, appointmentDate, timeSlot, reason } = req.body;
+        const { doctorId, appointmentDate, timeSlot, reason, consultationType } = req.body;
 
         console.log('\n📅 NEW APPOINTMENT BOOKING REQUEST:');
         console.log('   Doctor ID:', doctorId);
         console.log('   Patient ID:', req.user.userId);
         console.log('   Date:', appointmentDate);
         console.log('   Time:', timeSlot);
+        console.log('   Consultation Type:', consultationType);
 
         if (!doctorId || !appointmentDate || !timeSlot) {
             console.error('   ❌ Missing required fields');
@@ -21,14 +24,15 @@ router.post('/', authMiddleware, async (req, res) => {
 
         const patientId = req.user.userId;
 
-        // Create appointment
+        // Create appointment with Pending status for doctor to review
         const appointment = new Appointment({
             patientId,
             doctorId,
             appointmentDate,
             timeSlot,
             reason,
-            status: 'Booked'
+            consultationType: consultationType || 'in-person', // Default to in-person if not provided
+            status: 'Pending' // Doctor must accept first
         });
 
         await appointment.save();
@@ -83,7 +87,7 @@ router.get('/my', authMiddleware, async (req, res) => {
     }
 });
 
-// GET /api/appointments/doctor/:doctorId - Get doctor's appointments
+// GET /api/appointments/doctor/:doctorId - Get doctor's appointments  (for availability check)
 router.get('/doctor/:doctorId', async (req, res) => {
     try {
         const appointments = await Appointment.find({ doctorId: req.params.doctorId })
@@ -92,6 +96,23 @@ router.get('/doctor/:doctorId', async (req, res) => {
         res.json(appointments);
     } catch (error) {
         res.status(500).json({ message: 'Error fetching doctor appointments', error: error.message });
+    }
+});
+
+// GET /api/appointments/my-appointments - Get doctor's appointments (authenticated, with patient details)
+router.get('/my-appointments', authMiddleware, authorize('doctor'), async (req, res) => {
+    try {
+        // Show Pending, Booked, and Completed appointments (exclude Rejected and Cancelled)
+        const appointments = await Appointment.find({
+            doctorId: req.user.userId,
+            status: { $in: ['Pending', 'Booked', 'Completed'] }
+        })
+            .populate('patientId', 'name email phone')
+            .sort({ appointmentDate: -1 });
+        res.json(appointments);
+    } catch (error) {
+        console.error('Error fetching doctor appointments:', error);
+        res.status(500).json({ message: 'Error fetching appointments', error: error.message });
     }
 });
 
@@ -119,5 +140,14 @@ router.patch('/:id/cancel', authMiddleware, async (req, res) => {
         res.status(500).json({ message: 'Error cancelling appointment', error: error.message });
     }
 });
+
+// POST /api/appointments/:appointmentId/send-prescription - Doctor sends prescription (online consultations)
+router.post(
+    '/:appointmentId/send-prescription',
+    authMiddleware,
+    authorize('doctor'),
+    doctorPrescriptionUploader,
+    appointmentController.sendPrescription
+);
 
 module.exports = router;

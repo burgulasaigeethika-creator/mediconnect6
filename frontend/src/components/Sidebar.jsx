@@ -7,6 +7,7 @@ const Sidebar = ({ role, activeTab, setActiveTab, user }) => {
         if (role === 'doctor') {
             return [
                 { id: 'overview', label: 'Overview', icon: '📊' },
+                { id: 'appointments', label: 'Appointments', icon: '📅' },
                 { id: 'patients', label: 'Patients', icon: '👥' },
                 { id: 'schedule', label: 'Schedule', icon: '🕐' },
                 { id: 'profile', label: 'Profile', icon: '⚙️' }

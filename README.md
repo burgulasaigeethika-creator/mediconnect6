@@ -1,172 +1,252 @@
-# MediConnect - Healthcare Platform
+# MediConnect - Healthcare Appointment & Pharmacy System
 
-## 🏥 About
-MediConnect is a comprehensive MERN-stack healthcare platform that enables online doctor consultations, appointment booking, and prescription order management with an integrated pharmacy system.
+A comprehensive MERN stack healthcare platform enabling online consultations, appointment management, and pharmacy services.
 
-## ✨ Features
-- 👥 Multi-role authentication (Patient, Doctor, Pharmacist, Admin)
-- 📅 Online appointment booking with doctor availability
-- 💊 Prescription upload and pharmacy order management
-- 🩺 Doctor details capture (online/offline consultations)
-- 📋 Real-time prescription review by pharmacists
-- 🔔 Notification system
-- 💬 Chat functionality
+## 🌟 Features
 
-## 🚀 Quick Start
+### For Patients
+- 👤 User registration and authentication
+- 🔍 Search and book appointments with doctors
+- 💊 Upload prescriptions to pharmacy
+- 📧 Email notifications for appointments and prescriptions
+- 🌐 Online video/phone consultations
 
-### Prerequisites
+### For Doctors
+- 📅 Manage appointments (accept/reject)
+- 👥 View patient list
+- 📄 Upload prescriptions for online consultations
+- ✉️ Send prescription documents via email
+- 🕐 Set weekly schedule
+
+### For Pharmacists
+- 📋 Review prescription orders
+- ✅ Approve/reject medication requests
+- 📦 Manage medicine inventory
+
+## 🛠️ Tech Stack
+
+- **Frontend**: React, Vite, Axios
+- **Backend**: Node.js, Express.js
+- **Database**: MongoDB
+- **Authentication**: JWT
+- **Email**: Nodemailer (SMTP)
+- **File Storage**: Local/Cloud storage
+
+## 📋 Prerequisites
+
 - Node.js (v14 or higher)
 - MongoDB (local or Atlas)
-- npm or yarn
+- SMTP email credentials (Gmail recommended)
 
-### Installation
+## 🚀 Installation & Setup
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/burgulasaigeethika-creator/mediconnect_prescription.git
-   cd mediconnect_prescription
-   ```
+### 1. Clone the Repository
 
-2. **Backend Setup**
-   ```bash
-   cd backend
-   npm install
-   ```
+```bash
+git clone https://github.com/burgulasaigeethika-creator/mediconnect6.git
+cd mediconnect6/mediconnect5-main
+```
 
-3. **Create backend/.env file**
-   ```env
-   # Server
-   NODE_ENV=development
-   PORT=5000
-   FRONTEND_URL=http://localhost:3000
+### 2. Backend Setup
 
-   # Database
-   MONGO_URI=your_mongodb_connection_string
+```bash
+cd backend
+npm install
+```
 
-   # JWT
-   JWT_SECRET=your_jwt_secret_key_here
-   JWT_EXPIRE=30d
+Create a `.env` file in the `backend` directory:
 
-   # Email (Optional - for forgot password)
-   EMAIL_SERVICE=gmail
-   EMAIL_USER=your_email@gmail.com
-   EMAIL_PASSWORD=your_app_password
+```env
+# Server Configuration
+PORT=5000
+NODE_ENV=development
 
-   # AWS S3 (Optional - for cloud storage)
-   AWS_ACCESS_KEY_ID=
-   AWS_SECRET_ACCESS_KEY=
-   AWS_REGION=
-   AWS_S3_BUCKET_NAME=
+# MongoDB
+MONGODB_URI=mongodb://localhost:27017/mediconnect
+# OR use MongoDB Atlas:
+# MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/mediconnect
 
-   # Features
-   ENABLE_EMAIL=false
-   ENABLE_PAYMENT=false
-   ```
+# JWT Secret
+JWT_SECRET=your-super-secret-jwt-key-change-this
 
-4. **Frontend Setup**
-   ```bash
-   cd ../frontend
-   npm install
-   ```
+# Email Configuration (Gmail example)
+ENABLE_EMAIL=true
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-app-specific-password
 
-5. **Run the Application**
+# Email From Address
+EMAIL_FROM=noreply@mediconnect.com
 
-   **Terminal 1 - Backend:**
-   ```bash
-   cd backend
-   npm start
-   ```
+# Frontend URL (for email links)
+FRONTEND_URL=http://localhost:3000
 
-   **Terminal 2 - Frontend:**
-   ```bash
-   cd frontend
-   npm run dev
-   ```
+# Backend URL
+BACKEND_URL=http://localhost:5000
 
-6. **Access the Application**
-   - Frontend: http://localhost:3000
-   - Backend: http://localhost:5000
+# AWS S3 (Optional - for cloud storage)
+AWS_ACCESS_KEY_ID=
+AWS_SECRET_ACCESS_KEY=
+AWS_REGION=
+AWS_S3_BUCKET=
+```
+
+**Important for Gmail**:
+- Enable 2-factor authentication
+- Generate an [App Password](https://myaccount.google.com/apppasswords)
+- Use the app password in `SMTP_PASS`
+
+### 3. Frontend Setup
+
+```bash
+cd ../frontend
+npm install
+```
+
+### 4. Start the Application
+
+**Terminal 1 - Backend**:
+```bash
+cd backend
+npm start
+```
+Server runs on: http://localhost:5000
+
+**Terminal 2 - Frontend**:
+```bash
+cd frontend
+npm run dev
+```
+Frontend runs on: http://localhost:3000
 
 ## 📁 Project Structure
+
 ```
-mediconnect_prescription/
+mediconnect5-main/
 ├── backend/
-│   ├── config/           # Configuration files
-│   ├── controllers/      # Route controllers
-│   ├── middleware/       # Custom middleware
-│   ├── models/          # MongoDB models
-│   ├── routes/          # API routes
-│   ├── services/        # Business logic
-│   ├── utils/           # Utility functions
-│   └── server.js        # Entry point
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── services/
+│   ├── utils/
+│   ├── uploads/          # File uploads stored here
+│   ├── server.js
+│   └── package.json
 ├── frontend/
+│   ├── public/
 │   ├── src/
-│   │   ├── components/  # React components
-│   │   ├── pages/       # Page components
-│   │   ├── services/    # API services
-│   │   ├── context/     # React context
-│   │   └── config/      # Configuration
-│   └── vite.config.js   # Vite configuration
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── App.jsx
+│   └── package.json
 └── README.md
 ```
 
-## 👥 Default Users
+## 👥 Default Test Accounts
 
-After setting up, you can create users through the registration flow or use seeded data if available.
+After setup, you can create accounts or use these if seeded:
 
-**Roles:**
-- Patient: Upload prescriptions, book appointments
-- Pharmacist: Review prescriptions, manage orders
-- Doctor: Manage appointments, view patients
-- Admin: System administration
+**Doctor**:
+- Email: doctor@test.com
+- Password: doctor123
 
-## 🔧 Configuration Notes
+**Patient**:
+- Email: patient@test.com  
+- Password: patient123
 
-### MongoDB Setup
-- Create a free MongoDB Atlas account or use local MongoDB
-- Replace `your_mongodb_connection_string` in .env with your connection string
+**Pharmacist**:
+- Email: pharmacist@test.com
+- Password: pharmacist123
 
-### JWT Secret
-- Generate a strong random string for JWT_SECRET
-- You can use: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`
+## 🔑 Key Features Guide
 
-### Email Service (Optional)
-- Required for forgot password functionality
-- For Gmail, use an App Password (not your regular password)
-- Set `ENABLE_EMAIL=true` to enable
+### Booking Appointments
 
-### File Storage
-- By default, files are stored locally in `backend/uploads/`
-- For production, configure AWS S3 credentials
+1. **Patient**: Search doctors → Select consultation type (Video/Phone/In-Person)
+2. **Doctor**: Review in "Patients" tab → Accept/Reject
+3. **Email**: Patient receives confirmation email
 
-## 🆕 Recent Updates
+### Prescription Upload (Online Consultations)
 
-### Prescription Flow Enhancement
-- ✅ Doctor details capture (name, registration number, clinic name)
-- ✅ Consultation type tracking (Online/Offline)
-- ✅ Consultation date recording
-- ✅ Enhanced pharmacist review interface with doctor information
-- ✅ File upload proxy configuration for prescription viewing
+1. **Doctor**: Go to "Appointments" tab
+2. Click "📤 Send Prescription" for video/phone consultations
+3. Upload PDF/image (max 5MB)
+4. **Patient**: Receives email with download link
+5. **Patient**: Can use downloaded file to order from pharmacy
+
+### Pharmacy Orders
+
+1. **Patient**: Upload prescription in "Upload Prescription" section
+2. **Pharmacist**: Review orders in dashboard
+3. **Pharmacist**: Approve/reject orders
 
 ## 🐛 Troubleshooting
 
-### Prescription files not displaying?
-Make sure the frontend dev server is restarted after initial setup to load the proxy configuration.
+### MongoDB Connection Error
+```bash
+# Check MongoDB is running
+mongod --version
 
-### MongoDB connection error?
-Check your MONGO_URI in the .env file and ensure MongoDB is running.
+# Start MongoDB service (Windows)
+net start MongoDB
 
-### Port already in use?
-Change the PORT in backend/.env or the port in frontend/vite.config.js
+# Start MongoDB service (Mac/Linux)
+sudo systemctl start mongod
+```
 
-## 📝 License
-This project is licensed under the MIT License.
+### Email Not Sending
+- Verify SMTP credentials in `.env`
+- Check Gmail app password is correct
+- Ensure `ENABLE_EMAIL=true`
+
+### Port Already in Use
+```bash
+# Kill process on port 5000 (Windows)
+npx kill-port 5000
+
+# Kill process on port 3000
+npx kill-port 3000
+```
+
+## 📝 Environment Variables
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `MONGODB_URI` | Yes | MongoDB connection string |
+| `JWT_SECRET` | Yes | Secret key for JWT tokens |
+| `SMTP_USER` | Yes | Email service username |
+| `SMTP_PASS` | Yes | Email service password |
+| `PORT` | No | Backend port (default: 5000) |
+| `FRONTEND_URL` | No | Frontend URL for email links |
 
 ## 🤝 Contributing
-Contributions, issues, and feature requests are welcome!
 
-## 👨‍💻 Developer
-Created by Sai Geethika Burgula
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit changes (`git commit -m 'Add AmazingFeature'`)
+4. Push to branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-## 📧 Support
-For support, email your-email@example.com or create an issue in the repository.
+## 📄 License
+
+This project is for educational purposes.
+
+## 👨‍💻 Author
+
+**Sai Geethika Burgula**  
+GitHub: [@burgulasaigeethika-creator](https://github.com/burgulasaigeethika-creator)
+
+## 🙏 Acknowledgments
+
+- Built with MERN stack
+- Email service powered by Nodemailer
+- UI inspired by modern healthcare platforms
+
+---
+
+**Need Help?** Open an issue on GitHub!

@@ -40,6 +40,22 @@ const appointmentSchema = new mongoose.Schema({
         type: String,
         enum: ['in-person', 'video', 'phone'],
         default: 'in-person'
+    },
+    // Doctor prescription upload fields (for online consultations)
+    prescriptionFileUrl: {
+        type: String,
+        trim: true
+    },
+    prescriptionFileKey: {
+        type: String,
+        trim: true
+    },
+    hasPrescription: {
+        type: Boolean,
+        default: false
+    },
+    prescriptionSentAt: {
+        type: Date
     }
 }, {
     timestamps: true // Adds createdAt and updatedAt automatically

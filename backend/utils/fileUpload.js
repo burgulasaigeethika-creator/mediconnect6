@@ -43,7 +43,7 @@ const prescriptionFileFilter = (req, file, cb) => {
         'image/gif',
         'application/pdf'
     ];
-    
+
     // Check if file type is allowed
     if (allowedMimeTypes.includes(file.mimetype)) {
         console.log('File type is allowed');
@@ -63,7 +63,7 @@ const profilePictureFilter = (req, file, cb) => {
         'image/jpg',
         'image/png'
     ];
-    
+
     // Check if file type is allowed
     if (allowedMimeTypes.includes(file.mimetype)) {
         console.log('Profile picture file type is allowed');
@@ -100,9 +100,17 @@ const profilePictureUploader = createUploader(
     2 * 1024 * 1024 // 2MB limit for profile pictures
 );
 
+const doctorPrescriptionUploader = createUploader(
+    path.join(__dirname, '../uploads/doctor-prescriptions'),
+    'doctor-prescription',
+    prescriptionFileFilter,
+    5 * 1024 * 1024 // 5MB limit for doctor prescriptions
+);
+
 module.exports = {
     prescriptionUploader: prescriptionUploader.single('prescriptionFile'),
     profilePictureUploader: profilePictureUploader.single('profilePicture'),
+    doctorPrescriptionUploader: doctorPrescriptionUploader.single('prescription'),
     prescriptionFileFilter,
     profilePictureFilter
 };

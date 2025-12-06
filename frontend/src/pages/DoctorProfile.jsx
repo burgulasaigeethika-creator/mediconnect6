@@ -206,8 +206,9 @@ const DoctorProfile = () => {
                                     value={bookingForm.consultationType}
                                     onChange={handleInputChange}
                                 >
-                                    <option value="in-person">In-Person</option>
-                                    <option value="online">Online</option>
+                                    <option value="in-person">🏥 In-Person Visit</option>
+                                    <option value="video">🌐 Video Call (Online)</option>
+                                    <option value="phone">📞 Phone Call</option>
                                 </select>
                             </div>
 

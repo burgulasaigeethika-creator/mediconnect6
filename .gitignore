@@ -4,6 +4,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 package-lock.json
+yarn.lock
 
 # Environment variables
 .env
@@ -11,15 +12,14 @@ package-lock.json
 .env.development.local
 .env.test.local
 .env.production.local
-*.env
 
-# Upload directories (user-generated content)
+# Build outputs
+dist/
+build/
+.vite/
+
+# Uploads (user-uploaded files)
 backend/uploads/
-uploads/
-
-# Logs
-logs/
-*.log
 
 # IDE
 .vscode/
@@ -29,26 +29,26 @@ logs/
 *~
 .DS_Store
 
-# Build outputs
-dist/
-build/
-.cache/
-
-# Testing
-coverage/
-.nyc_output/
-
-# Temporary files
-*.tmp
-*.temp
-.temp/
-temp/
+# Logs
+logs/
+*.log
 
 # OS
 Thumbs.db
 .DS_Store
 
-# Misc
-*.pem
-*.key
-.vercel
+# Temporary files
+*.tmp
+*.temp
+
+# MongoDB
+*.db
+
+# Coverage
+coverage/
+*.lcov
+
+# Debug
+*.pid
+*.seed
+*.pid.lock

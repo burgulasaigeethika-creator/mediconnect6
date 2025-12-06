@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
 import DoctorPatientsPage from '../components/DoctorPatientsPage';
 import DoctorSchedulePage from '../components/DoctorSchedulePage';
+import DoctorAppointmentsPage from '../components/DoctorAppointmentsPage';
 import DoctorAccount from './DoctorAccount';
 import Sidebar from '../components/Sidebar';
 import ProfileDropdown from '../components/ProfileDropdown';
@@ -191,7 +192,7 @@ const DoctorDashboard = () => {
                     </div>
                 )}
 
-
+                {activeTab === 'appointments' && <DoctorAppointmentsPage />}
 
                 {activeTab === 'patients' && <DoctorPatientsPage />}
 
